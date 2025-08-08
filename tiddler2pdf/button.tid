@@ -1,0 +1,7 @@
+title: $:/plugins/jules/tiddler2pdf/button
+tags: $:/tags/ViewTemplate
+caption: {{$:/core/images/save-button}}
+description: Save tiddler as PDF
+list-before: $:/core/ui/ViewTemplate/title
+
+<$button message="tm-save-pdf" param=<<currentTiddler>> class="tc-btn-invisible">{{$:/core/images/save-button}}</$button>

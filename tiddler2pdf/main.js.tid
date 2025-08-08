@@ -1,0 +1,51 @@
+title: $:/plugins/jules/tiddler2pdf/main.js
+type: application/javascript
+module-type: startup
+
+(function(){
+
+/*jslint node: true, browser: true */
+/*global $tw: false, html2canvas: false, jsPDF: false */
+"use strict";
+
+// Export name and synchronous status
+exports.name = "tiddler2pdf-main";
+exports.platforms = ["browser"];
+exports.after = ["startup"];
+exports.synchronous = true;
+
+exports.startup = function() {
+    // Add a message handler for tm-save-pdf
+    $tw.rootWidget.addEventListener("tm-save-pdf", function(event) {
+        // Get the tiddler title from the message
+        var title = event.param;
+        if(title) {
+            // Find the tiddler frame in the story river
+            var tiddlerFrame = document.querySelector(".tc-tiddler-frame[data-tiddler-title=\"" + title + "\"]");
+            if(tiddlerFrame) {
+                // Use html2canvas to render the element
+                if(window.html2canvas && window.jsPDF) {
+                    window.html2canvas(tiddlerFrame).then(function(canvas) {
+                        var imgData = canvas.toDataURL('image/png');
+                        var pdf = new window.jsPDF({
+                            orientation: "p",
+                            unit: "pt",
+                            format: "a4"
+                        });
+                        var pdfWidth = pdf.internal.pageSize.getWidth();
+                        var pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+                        pdf.save(title + ".pdf");
+                    });
+                } else {
+                    alert("PDF generation libraries not loaded. Please ensure jsPDF and html2canvas are installed correctly by replacing the placeholder files.");
+                }
+            } else {
+                console.error("tiddler2pdf: Could not find tiddler frame for '" + title + "'. Is the tiddler in the story river?");
+            }
+        }
+    });
+    console.log("tiddler2pdf main module loaded and ready to generate PDFs.");
+};
+
+})();

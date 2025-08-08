@@ -1,0 +1,6 @@
+{
+    "name": "tiddler2pdf",
+    "description": "TiddlyWiki plugin that generates a pdf from a tiddler",
+    "version": "0.0.1",
+    "author": "Jules"
+}
