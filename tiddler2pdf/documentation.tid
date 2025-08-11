@@ -1,0 +1,46 @@
+title: $:/plugins/jules/tiddler2pdf/documentation
+tags: $:/tags/Documentation
+type: text/vnd.tiddlywiki
+
+!! Tiddler to PDF Plugin
+
+This plugin allows you to save any tiddler as a PDF file.
+
+!! IMPORTANT: Prerequisite Libraries
+
+This plugin relies on two external libraries, `jsPDF` and `html2canvas`, to function. The plugin files for these libraries are included as placeholders. ''You must replace the content of these placeholder files with the actual source code of the libraries.''
+
+* `$:/plugins/jules/tiddler2pdf/jspdf.js`: Replace the content of this tiddler with the source code from [jsPDF](https://github.com/parallax/jsPDF).
+* `$:/plugins/jules/tiddler2pdf/html2canvas.js`: Replace the content of this tiddler with the source code from [html2canvas](https://html2canvas.hertzen.com/).
+
+Without the full library code, the PDF generation will not work.
+
+!! Installation
+
+There are two ways to install this plugin, depending on how you use TiddlyWiki.
+
+!!! For Browser-Based TiddlyWiki
+
+1. Download the `tiddler2pdf` plugin folder.
+2. Drag and drop the entire `tiddler2pdf` folder onto your TiddlyWiki window.
+3. You should see a confirmation message from TiddlyWiki that the plugin has been imported.
+4. Save your TiddlyWiki and refresh the page.
+
+!!! For Node.js-Based TiddlyWiki
+
+1. Place the `tiddler2pdf` plugin folder inside the `plugins` directory of your TiddlyWiki folder. If a `plugins` directory does not exist, you should create it.
+2. The directory structure should look like this:
+```
+your-wiki-folder/
+├── plugins/
+│   └── tiddler2pdf/
+│       ├── button.tid
+│       ├── ...
+│       └── plugin.tid
+└── tiddlywiki.info
+```
+3. Restart your TiddlyWiki server.
+
+!! Usage
+
+Once installed, you will see a new button with a "save" icon in the toolbar of every tiddler. Click this button to generate and download a PDF of the current tiddler.
